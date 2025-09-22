@@ -1,0 +1,240 @@
+/* ===================== BASE ===================== */
+body {
+    font-family: 'Segoe UI', Arial, sans-serif;
+    margin: 0;
+    padding: 0;
+    background: #121212; /* fondo oscuro */
+    color: #e0e0e0;      /* texto claro */
+}
+
+/* ===================== HEADER ===================== */
+header {
+    background: #1e1e1e;
+    color: #ffffff;
+    text-align: center;
+    padding: 2.5rem 1rem;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.6);
+}
+
+header h1 {
+    margin: 0;
+    font-size: 2.8rem;
+    letter-spacing: 2px;
+}
+
+header h2 {
+    margin: 0;
+    font-weight: 300;
+    color: #9e9e9e;
+}
+
+/* ===================== NAV ===================== */
+nav {
+    background: #1a1a1a;
+    padding: 1rem;
+    text-align: center;
+    border-bottom: 1px solid #2a2a2a;
+}
+
+nav a {
+    color: #e0e0e0;
+    margin: 0 1rem;
+    text-decoration: none;
+    font-weight: 500;
+    transition: color 0.3s;
+}
+
+nav a:hover {
+    color: #00bcd4;
+}
+
+/* ===================== SECCIONES ===================== */
+section {
+    max-width: 1000px;
+    margin: auto;
+    padding: 3rem 2rem;
+    position: relative;
+}
+
+h2 {
+    font-size: 1.8rem;
+    color: #ffffff;
+    margin-bottom: 1.2rem;
+}
+
+/* Separadores minimalistas */
+section::after {
+    content: "";
+    position: absolute;
+    left: 50%;
+    bottom: 0;
+    width: 130%;
+    height: 1px;
+    background: #2a2a2a;
+    transform: translateX(-50%);
+}
+
+section:last-of-type::after {
+    display: none;
+}
+
+/* ===================== SOBRE MÍ ===================== */
+.sobre-mi-contenido {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 24px;
+}
+
+.sobre-mi-contenido p {
+    text-align: justify;
+    flex: 1;
+}
+
+.foto-sobre-mi {
+    height: 280px;
+    width: 280px;
+    object-fit: cover;
+    border-radius: 8px;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.5);
+}
+
+/* ===================== CARRUSEL ===================== */
+.carrusel-css {
+  position: relative;
+  width: 100%;
+  max-width: 800px;
+  margin: 0 auto 2rem auto;
+}
+
+/* Inputs ocultos */
+.carrusel-css input[type="radio"] {
+  display: none;
+}
+
+/* Contenedor de imágenes */
+.carrusel-imagenes-css {
+  position: relative;
+  width: 100%;
+  height: 500px;
+  overflow: hidden;
+  border-radius: 12px;
+  box-shadow: 0 4px 15px rgba(0,0,0,0.6);
+}
+
+/* Cada imagen */
+.carrusel-img {
+  position: absolute;
+  top: 0; 
+  left: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+  z-index: 0;
+  transition: opacity 0.8s ease-in-out;
+}
+
+.carrusel-img img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+/* Imagen activa */
+#img1:checked ~ .carrusel-imagenes-css #c1,
+#img2:checked ~ .carrusel-imagenes-css #c2,
+#img3:checked ~ .carrusel-imagenes-css #c3,
+#img4:checked ~ .carrusel-imagenes-css #c4 {
+  opacity: 1;
+  z-index: 1;
+}
+
+/* Puntos de navegación */
+.carrusel-nav {
+  display: flex;
+  justify-content: center;
+  margin-top: 1rem;
+  gap: 0.8rem;
+}
+
+.carrusel-nav label {
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: #555;
+  cursor: pointer;
+  transition: background 0.3s;
+}
+
+/* Puntos activos según input */
+#img1:checked ~ .carrusel-nav label[for="img1"],
+#img2:checked ~ .carrusel-nav label[for="img2"],
+#img3:checked ~ .carrusel-nav label[for="img3"],
+#img4:checked ~ .carrusel-nav label[for="img4"] {
+  background: #00bcd4;
+}
+
+/* ===================== FOOTER ===================== */
+footer {
+    text-align: center;
+    background: #1a1a1a;
+    color: #9e9e9e;
+    padding: 1rem;
+    margin-top: 3rem;
+    font-size: 0.9rem;
+}
+
+/* ===================== CONTACTO ===================== */
+#contacto {
+    background: #1e1e1e;
+    padding: 0.5rem 2rem 2rem 2rem; /* menos padding arriba */
+    border-radius: 12px;
+    box-shadow: 0 4px 20px rgba(0, 188, 212, 0.2);
+    margin: 2rem auto;
+    max-width: 700px;
+}
+
+#contacto h2 {
+    font-size: 2.2rem;
+    margin: 0; /* elimina margen superior para subir el título */
+    color: #00bcd4;
+    text-align: center;
+    margin-bottom: 1.75rem;
+}
+
+.contacto-lista {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    padding-left: 150px; /* mueve el bloque hacia el centro */
+}
+
+.contacto-lista li {
+    display: flex;
+    align-items: center;
+    margin: 1rem 0; /* más separación entre elementos */
+    font-size: 1.3rem; /* enlaces más grandes */
+    color: #e0e0e0;
+}
+
+.contacto-lista i {
+    font-size: 1.5rem; /* iconos más grandes */
+    margin-right: 16px;
+    color: #00bcd4;
+    width: 28px;
+    text-align: center;
+}
+
+.contacto-lista a {
+    color: #e0e0e0;
+    text-decoration: none;
+    font-weight: 500;
+    border-bottom: 1px solid transparent;
+    transition: all 0.3s ease;
+}
+
+.contacto-lista a:hover {
+    color: #00bcd4;
+    border-bottom: 1px solid #00bcd4;
+}
+
+

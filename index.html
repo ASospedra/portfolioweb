@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mi Portfolio</title>
+    <link rel="stylesheet" href="css/styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+</head>
+
+<body>
+    <header>
+        <h1>Ángel Sospedra Martínez</h1>
+        <h2>Desarrollador Web | 3D Artist</h2>
+    </header>
+
+    <nav>
+        <a href="#sobre-mi">Sobre mí</a>
+        <a href="#proyectos">Proyectos</a>
+        <a href="#contacto">Contacto</a>
+    </nav>
+
+    <section id="sobre-mi">
+        <h2>Sobre mí</h2>
+        <div class="sobre-mi-contenido">
+            <img src="img/me.jpg" alt="Foto de Ángel Sospedra" class="foto-sobre-mi">
+            <p>Soy un profesional con experiencia en el mundo del 3D, donde he trabajado en la creación de modelos,
+                texturizado y diseño visual, desarrollando tanto habilidades técnicas como creativas. Durante esta
+                etapa, aprendí a combinar la precisión técnica con la parte artística, trabajando en proyectos que
+                requerían atención al detalle, organización y constancia. <br><br>
+
+                Actualmente, he decidido ampliar mi carrera hacia el ámbito de la programación web, un área que siempre
+                me ha atraído por la posibilidad de crear herramientas útiles, dinámicas e interactivas. Estoy
+                estudiando Desarrollo de Aplicaciones Web (DAW), lo que me permite aprender tecnologías modernas y
+                desarrollar proyectos que integran diseño y funcionalidad. <br><br>
+
+                Mi objetivo es unir lo mejor de ambas áreas —la creatividad del 3D y la lógica de la programación— para
+                construir experiencias digitales completas, visualmente atractivas y técnicamente sólidas.</p>
+        </div>
+    </section>
+
+    <section id="proyectos">
+        <h2>Mis Proyectos</h2>
+
+        <div class="carrusel-css">
+            <!-- Inputs ocultos -->
+            <input type="radio" name="carrusel" id="img1" checked>
+            <input type="radio" name="carrusel" id="img2">
+            <input type="radio" name="carrusel" id="img3">
+            <input type="radio" name="carrusel" id="img4">
+
+            <!-- Imágenes -->
+            <div class="carrusel-imagenes-css">
+                <div class="carrusel-img" id="c1">
+                    <img src="img/angel-sospedra-martinez-katanadragon2.jpg" alt="Proyecto 1">
+                </div>
+                <div class="carrusel-img" id="c2">
+                    <img src="img/angel-sospedra-martinez-2.jpg" alt="Proyecto 2">
+                </div>
+                <div class="carrusel-img" id="c3">
+                    <img src="img/angel-sospedra-martinez-3.jpg" alt="Proyecto 3">
+                </div>
+                <div class="carrusel-img" id="c4">
+                    <img src="img/angel-sospedra-martinez-1.jpg" alt="Proyecto 4">
+                </div>
+            </div>
+
+            <!-- Puntos de navegación -->
+            <div class="carrusel-nav">
+                <label for="img1"></label>
+                <label for="img2"></label>
+                <label for="img3"></label>
+                <label for="img4"></label>
+            </div>
+        </div>
+
+    </section>
+
+    <section id="contacto">
+    <h2>Contacto</h2>
+    <ul class="contacto-lista">
+        <li><i class="fa-solid fa-envelope"></i> 
+            <a href="mailto:angelsospedramartinez@gmail.com">angelsospedramartinez@gmail.com</a>
+        </li>
+        <li><i class="fa-brands fa-linkedin"></i> 
+            <a href="https://www.linkedin.com/in/angel-sospedra/" target="_blank">LinkedIn</a>
+        </li>
+        <li><i class="fa-brands fa-github"></i> 
+            <a href="https://github.com/angelsospedra" target="_blank">GitHub</a>
+        </li>
+    </ul>
+</section>
+
+    <footer>
+        <p>© 2025 Ángel Sospedra Martínez - Todos los derechos reservados</p>
+    </footer>
+
+    <!-- Script autoplay carrusel -->
+    <script>
+      let index = 1;
+      const total = 4; // número de imágenes del carrusel
+
+      setInterval(() => {
+        document.getElementById("img" + index).checked = true;
+        index++;
+        if (index > total) index = 1;
+      }, 3000); // cambia cada 4 segundos
+    </script>
+</body>
+</html>
